@@ -19,8 +19,17 @@
         }
         </style>
         <title></title>
+		<link rel="stylesheet" href="custom_code/custom.css">
     </head>
     <body>
+        <div class="custom-search-wrapper">
+            <div class="custom-search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Cari desa, RW/RT, sekolah, klinik, jalan..." autocomplete="off">
+                <button id="clearSearch" title="Hapus" style="display:none;"><i class="fas fa-times"></i></button>
+            </div>
+            <ul id="searchResults" class="custom-search-results"></ul>
+        </div>
         <div id="map">
         </div>
         <script src="js/qgis2web_expressions.js"></script>
@@ -3229,5 +3238,6 @@
         });
         </script>
         <script src="./custom_code/custom.js"></script>
+			<script src="custom_code/custom.js"></script>
     </body>
 </html>
