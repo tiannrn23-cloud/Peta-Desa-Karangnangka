@@ -1,1 +1,143 @@
-/* qgis2web custom CSS. Loaded after the generated map styles. */
+/* Penyesuaian Layar Penuh HP & Laptop tanpa Space Kosong */
+html, body {
+    width: 100% !important;
+    height: 100% !important;
+    height: 100dvh !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+#map {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    z-index: 1 !important;
+}
+
+/* Geser tombol bawaan qgis2web agar tidak bertabrakan dengan Search Bar */
+.leaflet-top.leaflet-left {
+    top: 76px !important;
+    left: 10px !important;
+}
+
+.leaflet-top.leaflet-right {
+    top: 12px !important;
+    right: 10px !important;
+}
+
+/* Search Bar Melayang */
+.custom-search-wrapper {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000 !important;
+    width: 320px;
+    max-width: calc(100vw - 75px);
+}
+
+.custom-search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(8px);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.14);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 0 12px;
+    height: 44px;
+}
+
+.custom-search-box i.fa-search {
+    color: #0f766e;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.custom-search-box input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 13.5px;
+    color: #1e293b;
+    outline: none;
+}
+
+#clearSearch {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+    font-size: 14px;
+}
+
+.custom-search-results {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 260px;
+    overflow-y: auto;
+    display: none;
+    border: 1px solid #e2e8f0;
+}
+
+.custom-search-results.active {
+    display: block;
+}
+
+.custom-search-results li {
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f5f9;
+    cursor: pointer;
+}
+
+.custom-search-results li:last-child {
+    border-bottom: none;
+}
+
+.custom-search-results li:hover {
+    background: #f0fdfa;
+}
+
+.custom-search-results li strong {
+    display: block;
+    font-size: 13px;
+    color: #0f172a;
+}
+
+.custom-search-results li small {
+    font-size: 11px;
+    color: #64748b;
+}
+
+/* Responsif Layar HP */
+@media (max-width: 600px) {
+    .custom-search-wrapper {
+        top: 10px;
+        left: 10px;
+        width: calc(100vw - 70px);
+        max-width: none;
+    }
+    .custom-search-box {
+        height: 40px;
+    }
+    .custom-search-box input {
+        font-size: 13px;
+    }
+    .leaflet-top.leaflet-left {
+        top: 60px !important;
+    }
+}
