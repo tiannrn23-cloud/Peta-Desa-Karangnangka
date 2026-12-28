@@ -5,57 +5,121 @@ document.addEventListener("DOMContentLoaded", function () {
             map.invalidateSize();
         }
     }
-
     setTimeout(adjustMapSize, 300);
     window.addEventListener("resize", adjustMapSize);
     window.addEventListener("orientationchange", function () {
         setTimeout(adjustMapSize, 250);
     });
 
-    // 2. Pencarian Lokasi dari Seluruh Layer Bawaan
+    // Helper: Cari layer di window berdasarkan kata kunci nama layer (bebas nomor urut)
+    function findLayerByKeyword(keyword) {
+        for (const key in window) {
+            if (key.startsWith("layer_") && key.toLowerCase().includes(keyword.toLowerCase())) {
+                const lyr = window[key];
+                if (lyr && typeof lyr.getBounds === "function") {
+                    return lyr;
+                }
+            }
+        }
+        return null;
+    }
+
+    // 2. Navigasi Menu Header: Peta Kecamatan & Peta Desa
+    const btnPetaKecamatan = document.getElementById("btnPetaKecamatan");
+    const btnPetaDesa = document.getElementById("btnPetaDesa");
+
+    function setActiveMenu(activeBtn) {
+        [btnPetaKecamatan, btnPetaDesa].forEach(function (btn) {
+            if (btn) btn.classList.remove("active");
+        });
+        if (activeBtn) activeBtn.classList.add("active");
+    }
+
+    if (btnPetaKecamatan && typeof map !== "undefined") {
+        btnPetaKecamatan.addEventListener("click", function () {
+            setActiveMenu(btnPetaKecamatan);
+            const lyrKec = findLayerByKeyword("KEL_DESA_PL");
+            if (lyrKec) {
+                if (!map.hasLayer(lyrKec)) map.addLayer(lyrKec);
+                map.fitBounds(lyrKec.getBounds(), { padding: [20, 20] });
+            }
+        });
+    }
+
+    if (btnPetaDesa && typeof map !== "undefined") {
+        btnPetaDesa.addEventListener("click", function () {
+            setActiveMenu(btnPetaDesa);
+            const lyrDesa = findLayerByKeyword("Karangnangka");
+            if (lyrDesa) {
+                if (!map.hasLayer(lyrDesa)) map.addLayer(lyrDesa);
+                map.fitBounds(lyrDesa.getBounds(), { padding: [20, 20] });
+            }
+        });
+    }
+
+    // 3. Search Bar Pintar (Otomatis memindai semua layer & mengabaikan nomor urut)
     const searchInput = document.getElementById("searchInput");
     const searchResults = document.getElementById("searchResults");
     const clearSearch = document.getElementById("clearSearch");
 
     if (!searchInput || typeof map === "undefined") return;
 
-    const layerConfigs = [
-        { layer: window.layer_Karangnangka_15, prop: "kel_desa", label: "Desa" },
-        { layer: window.layer_KecamatanKedungbantengKEL_DESA_PL_2, prop: "kel_desa", label: "Desa Sekitar" },
-        { layer: window.layer_PolygonRW_16, prop: "Nama", label: "Wilayah RW" },
-        { layer: window.layer_PolygonRT_17, prop: "Nama", label: "Wilayah RT" },
-        { layer: window.layer_PointKesehatan_20, prop: "Nama", label: "Kesehatan" },
-        { layer: window.layer_PointPendidikan_23, prop: "Nama", label: "Pendidikan" },
-        { layer: window.layer_PointIbadah_25, prop: "Nama", label: "Tempat Ibadah" },
-        { layer: window.layer_LayananMasyarakat_21, prop: "Nama", label: "Layanan Masyarakat" },
-        { layer: window.layer_PerdagangandanJasa_22, prop: "Nama", label: "Perdagangan & Jasa" },
-        { layer: window.layer_PointHiburan_26, prop: "Nama", label: "Hiburan & Olahraga" },
-        { layer: window.layer_Jalan_Kabupatenjalan_kabupaten_19, prop: "Nama_Jalan", label: "Jalan Kabupaten" },
-        { layer: window.layer_Jalan_Desa_29, prop: "Nama_Jalan", label: "Jalan Desa" },
-        { layer: window.layer_Jalan_RW_27, prop: "Nama_Jalan", label: "Jalan RW" },
-        { layer: window.layer_Sungai_28, prop: "NamaSungai", label: "Sungai" }
-    ];
-
     let searchIndex = [];
+    const seenKeys = new Set();
 
-    layerConfigs.forEach(function (cfg) {
-        if (cfg.layer && typeof cfg.layer.eachLayer === "function") {
-            cfg.layer.eachLayer(function (subLayer) {
+    function buildSearchIndex() {
+        searchIndex = [];
+        seenKeys.clear();
+
+        for (const key in window) {
+            if (!key.startsWith("layer_")) continue;
+            const layerGroup = window[key];
+            if (!layerGroup || typeof layerGroup.eachLayer !== "function") continue;
+
+            // Buat nama kategori rapi dari nama layer
+            const category = key
+                .replace(/^layer_/, "")
+                .replace(/_\d+$/, "")
+                .replace(/([a-z])([A-Z])/g, "$1 $2")
+                .replace(/_/g, " ")
+                .trim();
+
+            layerGroup.eachLayer(function (subLayer) {
                 const props = (subLayer.feature && subLayer.feature.properties) || {};
-                const title = props[cfg.prop] || props["Nama"] || props["kel_desa"] || props["Nama_Jalan"] || props["NamaSungai"];
-                if (title && String(title).trim() !== "") {
-                    searchIndex.push({
-                        title: String(title).trim(),
-                        category: props["Jenis"] ? cfg.label + " • " + props["Jenis"] : cfg.label,
-                        alamat: props["Alamat"] || "",
-                        targetLayer: subLayer
-                    });
-                }
+                const title =
+                    props["Nama"] ||
+                    props["kel_desa"] ||
+                    props["nama"] ||
+                    props["Nama_Jalan"] ||
+                    props["NamaSungai"] ||
+                    props["name"] ||
+                    props["names.primary"] ||
+                    props["ori_name"];
+
+                if (!title || String(title).trim() === "") return;
+
+                const cleanTitle = String(title).trim();
+                const uniqueId = cleanTitle.toLowerCase() + "|" + category.toLowerCase();
+                if (seenKeys.has(uniqueId)) return;
+                seenKeys.add(uniqueId);
+
+                searchIndex.push({
+                    title: cleanTitle,
+                    category: props["Jenis"] ? category + " • " + props["Jenis"] : category,
+                    alamat: props["Alamat"] || "",
+                    targetLayer: subLayer,
+                    parentLayer: layerGroup
+                });
             });
         }
-    });
+    }
+
+    // Bangun indeks pencarian setelah seluruh layer selesai dimuat
+    setTimeout(buildSearchIndex, 600);
 
     searchInput.addEventListener("input", function () {
+        if (searchIndex.length === 0) buildSearchIndex();
+
         const keyword = this.value.toLowerCase().trim();
         searchResults.innerHTML = "";
         clearSearch.style.display = keyword ? "block" : "none";
@@ -65,13 +129,15 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const matches = searchIndex.filter(function (item) {
-            return (
-                item.title.toLowerCase().includes(keyword) ||
-                item.category.toLowerCase().includes(keyword) ||
-                item.alamat.toLowerCase().includes(keyword)
-            );
-        }).slice(0, 12);
+        const matches = searchIndex
+            .filter(function (item) {
+                return (
+                    item.title.toLowerCase().includes(keyword) ||
+                    item.category.toLowerCase().includes(keyword) ||
+                    item.alamat.toLowerCase().includes(keyword)
+                );
+            })
+            .slice(0, 12);
 
         if (matches.length === 0) {
             searchResults.innerHTML = '<li><small>Lokasi "' + this.value + '" tidak ditemukan</small></li>';
@@ -83,13 +149,19 @@ document.addEventListener("DOMContentLoaded", function () {
                     "<small>" + match.category + (match.alamat ? " — " + match.alamat : "") + "</small>";
 
                 li.addEventListener("click", function () {
+                    // Tampilkan layer induk jika sedang tersembunyi karena zoom
+                    if (match.parentLayer && !map.hasLayer(match.parentLayer)) {
+                        map.addLayer(match.parentLayer);
+                    }
                     if (typeof match.targetLayer.getBounds === "function") {
-                        map.fitBounds(match.targetLayer.getBounds(), { maxZoom: 17 });
+                        map.fitBounds(match.targetLayer.getBounds(), { maxZoom: 17, padding: [30, 30] });
                     } else if (typeof match.targetLayer.getLatLng === "function") {
                         map.setView(match.targetLayer.getLatLng(), 18);
                     }
                     if (typeof match.targetLayer.openPopup === "function") {
-                        match.targetLayer.openPopup();
+                        setTimeout(function () {
+                            match.targetLayer.openPopup();
+                        }, 300);
                     }
                     searchInput.value = match.title;
                     searchResults.classList.remove("active");
