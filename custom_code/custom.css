@@ -1,4 +1,16 @@
-/* Reset & Scroll Portal Website */
+/* ===== TEMA WARNA BARU: EMERALD FOREST & WARM CORAL ===== */
+:root {
+    --primary: #064e3b;       /* Hijau zamrud gelap elegan */
+    --primary-light: #047857; /* Hijau emerald terang */
+    --accent: #ea580c;        /* Oranye terracotta hangat */
+    --accent-hover: #f97316;
+    --bg-page: #f0fdf4;       /* Latar hijau sangat lembut */
+    --card-bg: #ffffff;
+    --text-dark: #064e3b;
+    --text-body: #334155;
+    --text-muted: #64748b;
+}
+
 html, body {
     margin: 0 !important;
     padding: 0 !important;
@@ -7,26 +19,27 @@ html, body {
     overflow-x: hidden !important;
     overflow-y: auto !important;
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #f8fafc;
-    color: #1e293b;
+    background: var(--bg-page);
+    color: var(--text-body);
     scroll-behavior: smooth;
 }
 
-/* ===== NAVBAR (Gaya Portal Kecamatan) ===== */
+/* ===== NAVBAR ===== */
 .top-navbar {
     position: sticky;
     top: 0;
     left: 0;
     right: 0;
-    height: 64px;
-    background: #0f2942;
+    height: 66px;
+    background: rgba(6, 78, 59, 0.96);
+    backdrop-filter: blur(10px);
     color: #ffffff;
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 32px;
     z-index: 1200 !important;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 4px 20px rgba(6, 78, 59, 0.22);
 }
 
 .nav-brand {
@@ -36,29 +49,30 @@ html, body {
 }
 
 .nav-logo-box {
-    width: 36px;
-    height: 36px;
-    background: #f59e0b;
-    color: #0f2942;
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: #ffffff;
     font-weight: 800;
     font-size: 18px;
-    border-radius: 8px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
 }
 
 .nav-brand-text h1 {
     font-size: 15px;
     font-weight: 800;
     margin: 0;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
     line-height: 1.2;
 }
 
 .nav-brand-text span {
     font-size: 11px;
-    color: #cbd5e1;
+    color: #a7f3d0;
     display: block;
 }
 
@@ -70,7 +84,7 @@ html, body {
 
 .nav-link, .nav-btn {
     background: transparent;
-    color: #e2e8f0;
+    color: #ecfdf5;
     border: none;
     padding: 8px 14px;
     border-radius: 8px;
@@ -83,34 +97,35 @@ html, body {
 }
 
 .nav-link:hover, .nav-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
 }
 
 .nav-btn.active {
-    background: #1e4976;
+    background: var(--accent);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
 }
 
 /* ===== HERO SECTION ===== */
 .hero-section {
-    background: linear-gradient(rgba(15, 41, 66, 0.72), rgba(15, 41, 66, 0.78)),
-                url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    background: linear-gradient(135deg, rgba(6, 78, 59, 0.86) 0%, rgba(4, 120, 87, 0.72) 100%),
+                url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     color: #ffffff;
     text-align: center;
-    padding: 72px 20px 88px;
+    padding: 78px 20px 96px;
 }
 
 .hero-badge {
     display: inline-block;
-    background: rgba(245, 158, 11, 0.22);
-    border: 1px solid rgba(245, 158, 11, 0.6);
-    color: #fde68a;
+    background: rgba(234, 88, 12, 0.25);
+    border: 1px solid rgba(253, 186, 116, 0.75);
+    color: #ffedd5;
     padding: 6px 16px;
     border-radius: 999px;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.3px;
     margin-bottom: 18px;
 }
 
@@ -122,11 +137,11 @@ html, body {
 }
 
 .hero-section p {
-    max-width: 660px;
-    margin: 0 auto 28px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #e2e8f0;
+    max-width: 680px;
+    margin: 0 auto 30px;
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: #ecfdf5;
 }
 
 .hero-actions {
@@ -137,43 +152,44 @@ html, body {
 }
 
 .btn-hero-primary {
-    background: #f59e0b;
-    color: #0f2942;
+    background: var(--accent);
+    color: #ffffff;
     border: none;
-    padding: 12px 24px;
+    padding: 13px 26px;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
-    transition: transform 0.15s ease;
+    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.4);
+    transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .btn-hero-primary:hover {
     transform: translateY(-2px);
-    background: #fbbf24;
+    background: var(--accent-hover);
 }
 
 .btn-hero-secondary {
-    background: rgba(15, 41, 66, 0.6);
+    background: rgba(255, 255, 255, 0.12);
     color: #ffffff;
-    border: 1.5px solid rgba(255, 255, 255, 0.55);
-    padding: 12px 24px;
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    padding: 13px 26px;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
+    backdrop-filter: blur(4px);
     transition: all 0.15s ease;
 }
 
 .btn-hero-secondary:hover {
-    background: rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.24);
 }
 
 /* ===== KARTU STATISTIK ===== */
 .stats-wrapper {
     max-width: 1080px;
-    margin: -44px auto 40px;
+    margin: -48px auto 36px;
     padding: 0 20px;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -183,35 +199,103 @@ html, body {
 }
 
 .stat-card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 22px 18px;
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 24px 18px;
     text-align: center;
-    box-shadow: 0 10px 25px rgba(15, 41, 66, 0.08);
-    border-top: 4px solid #0f2942;
+    box-shadow: 0 12px 28px rgba(6, 78, 59, 0.08);
+    border-top: 4px solid var(--primary-light);
+    transition: transform 0.2s ease;
 }
 
-.stat-card.accent {
-    border-top-color: #f59e0b;
-}
+.stat-card:hover { transform: translateY(-3px); }
+.stat-card.accent { border-top-color: var(--accent); }
 
 .stat-card h3 {
     margin: 0 0 6px;
     font-size: 26px;
     font-weight: 800;
-    color: #0f2942;
+    color: var(--primary);
 }
 
 .stat-card p {
     margin: 0;
     font-size: 13px;
-    color: #64748b;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ===== SECTION INFORMASI & PROFIL WILAYAH ===== */
+.info-section {
+    max-width: 1280px;
+    margin: 0 auto 40px;
+    padding: 0 20px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 26px 28px;
+    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.06);
+    border: 1px solid #d1fae5;
+}
+
+.info-label {
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 6px;
+}
+
+.info-card h2 {
+    margin: 0 0 12px;
+    font-size: 21px;
+    color: var(--primary);
+}
+
+.info-card p {
+    margin: 0 0 14px;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-body);
+}
+
+.desa-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.desa-chip {
+    background: #ecfdf5;
+    color: var(--primary);
+    border: 1px solid #a7f3d0;
+    padding: 5px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.desa-chip.highlight {
+    background: #fff7ed;
+    color: var(--accent);
+    border-color: #fdba74;
 }
 
 /* ===== SECTION PETA INTERAKTIF ===== */
 .map-section {
     max-width: 1280px;
-    margin: 0 auto 48px;
+    margin: 0 auto 52px;
     padding: 0 20px;
 }
 
@@ -226,14 +310,14 @@ html, body {
 
 .map-section-header h2 {
     font-size: 22px;
-    color: #0f2942;
+    color: var(--primary);
     margin: 0 0 4px;
 }
 
 .map-section-header p {
     margin: 0;
     font-size: 13.5px;
-    color: #64748b;
+    color: var(--text-muted);
 }
 
 .map-container-frame {
@@ -242,10 +326,10 @@ html, body {
     height: 76vh;
     min-height: 480px;
     max-height: 720px;
-    border-radius: 16px;
+    border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(15, 41, 66, 0.12);
-    border: 1px solid #cbd5e1;
+    box-shadow: 0 14px 34px rgba(6, 78, 59, 0.14);
+    border: 2px solid #a7f3d0;
     background: #e2e8f0;
 }
 
@@ -258,7 +342,7 @@ html, body {
     z-index: 1 !important;
 }
 
-/* ===== SEARCH BAR DI DALAM PETA ===== */
+/* ===== SEARCH BAR ===== */
 .custom-search-wrapper {
     position: absolute;
     top: 14px;
@@ -273,15 +357,15 @@ html, body {
     align-items: center;
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
-    border-radius: 10px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
-    border: 1px solid rgba(15, 41, 66, 0.15);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.14);
+    border: 1.5px solid #a7f3d0;
     padding: 0 12px;
     height: 42px;
 }
 
 .custom-search-box i.fa-search {
-    color: #0f2942;
+    color: var(--primary-light);
     font-size: 14px;
     margin-right: 10px;
 }
@@ -295,13 +379,7 @@ html, body {
     outline: none;
 }
 
-#clearSearch {
-    background: none;
-    border: none;
-    color: #94a3b8;
-    cursor: pointer;
-    padding: 4px;
-}
+#clearSearch { background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px; }
 
 .custom-search-results {
     position: absolute;
@@ -309,37 +387,37 @@ html, body {
     left: 0;
     right: 0;
     background: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    border-radius: 12px;
+    box-shadow: 0 10px 26px rgba(6, 78, 59, 0.18);
     list-style: none;
     margin: 0;
     padding: 0;
     max-height: 240px;
     overflow-y: auto;
     display: none;
-    border: 1px solid #e2e8f0;
+    border: 1px solid #d1fae5;
 }
 
 .custom-search-results.active { display: block; }
 .custom-search-results li { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
-.custom-search-results li:hover { background: #f0f9ff; }
-.custom-search-results li strong { display: block; font-size: 13px; color: #0f2942; }
-.custom-search-results li small { font-size: 11px; color: #64748b; }
+.custom-search-results li:hover { background: #ecfdf5; }
+.custom-search-results li strong { display: block; font-size: 13px; color: var(--primary); }
+.custom-search-results li small { font-size: 11px; color: var(--text-muted); }
 
 .leaflet-top.leaflet-left { top: 68px !important; left: 14px !important; }
 .leaflet-top.leaflet-right { top: 14px !important; right: 14px !important; }
 
-/* ===== LABEL KECAMATAN SAAT ZOOM OUT JAUH (Gaya Foto Kiri) ===== */
+/* Label Besar Kecamatan Saat Zoom Out */
 .kecamatan-big-label {
-    background: rgba(255, 255, 255, 0.92);
-    border: 2px solid #0f2942;
-    color: #0f2942;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid var(--primary);
+    color: var(--primary);
     padding: 6px 14px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(15, 41, 66, 0.25);
+    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
     text-align: center;
 }
 
@@ -348,29 +426,28 @@ html, body {
     bottom: 14px;
     left: 14px;
     z-index: 999;
-    background: rgba(15, 41, 66, 0.85);
-    color: #ffffff;
+    background: rgba(6, 78, 59, 0.9);
+    color: #ecfdf5;
     font-size: 11.5px;
     padding: 6px 12px;
     border-radius: 8px;
     pointer-events: none;
 }
 
-/* Footer */
 .site-footer {
-    background: #0f2942;
-    color: #cbd5e1;
+    background: var(--primary);
+    color: #a7f3d0;
     text-align: center;
-    padding: 18px 20px;
-    font-size: 12.5px;
+    padding: 20px;
+    font-size: 13px;
 }
 
 /* Responsif Layar HP */
 @media (max-width: 768px) {
     .top-navbar { padding: 0 14px; height: 58px; }
-    .nav-brand-text span { display: none; }
-    .nav-link { display: none; }
+    .nav-brand-text span, .nav-link { display: none; }
     .nav-btn { padding: 6px 10px; font-size: 12px; }
-    .stats-wrapper { grid-template-columns: 1fr; margin-top: -30px; }
+    .stats-wrapper, .info-grid { grid-template-columns: 1fr; }
+    .stats-wrapper { margin-top: -30px; }
     .map-container-frame { height: 70vh; }
 }
