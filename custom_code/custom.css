@@ -1,13 +1,13 @@
-/* ===== TEMA WARNA BARU: EMERALD FOREST & WARM CORAL ===== */
+/* ===== TEMA WARNA: SOFT SAGE & PASTEL PEACH ===== */
 :root {
-    --primary: #064e3b;       /* Hijau zamrud gelap elegan */
-    --primary-light: #047857; /* Hijau emerald terang */
-    --accent: #ea580c;        /* Oranye terracotta hangat */
-    --accent-hover: #f97316;
-    --bg-page: #f0fdf4;       /* Latar hijau sangat lembut */
+    --primary: #4f7768;       /* Hijau sage lembut */
+    --primary-light: #739a8b; /* Sage pastel lebih terang */
+    --accent: #e8a88c;        /* Peach pastel hangat */
+    --accent-hover: #dfa084;
+    --bg-page: #f7f9f7;       /* Putih kehijauan sangat soft */
     --card-bg: #ffffff;
-    --text-dark: #064e3b;
-    --text-body: #334155;
+    --text-dark: #2f483f;     /* Hijau abu gelap */
+    --text-body: #475569;
     --text-muted: #64748b;
 }
 
@@ -31,7 +31,7 @@ html, body {
     left: 0;
     right: 0;
     height: 66px;
-    background: rgba(6, 78, 59, 0.96);
+    background: rgba(79, 119, 104, 0.94);
     backdrop-filter: blur(10px);
     color: #ffffff;
     display: flex;
@@ -39,7 +39,7 @@ html, body {
     justify-content: space-between;
     padding: 0 32px;
     z-index: 1200 !important;
-    box-shadow: 0 4px 20px rgba(6, 78, 59, 0.22);
+    box-shadow: 0 4px 18px rgba(79, 119, 104, 0.14);
 }
 
 .nav-brand {
@@ -51,15 +51,15 @@ html, body {
 .nav-logo-box {
     width: 38px;
     height: 38px;
-    background: linear-gradient(135deg, #f97316, #ea580c);
-    color: #ffffff;
+    background: linear-gradient(135deg, #f3c6b2, #e8a88c);
+    color: #2f483f;
     font-weight: 800;
     font-size: 18px;
     border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
+    box-shadow: 0 3px 10px rgba(232, 168, 140, 0.35);
 }
 
 .nav-brand-text h1 {
@@ -72,7 +72,7 @@ html, body {
 
 .nav-brand-text span {
     font-size: 11px;
-    color: #a7f3d0;
+    color: #dcebe5;
     display: block;
 }
 
@@ -84,7 +84,7 @@ html, body {
 
 .nav-link, .nav-btn {
     background: transparent;
-    color: #ecfdf5;
+    color: #f0f5f3;
     border: none;
     padding: 8px 14px;
     border-radius: 8px;
@@ -97,19 +97,19 @@ html, body {
 }
 
 .nav-link:hover, .nav-btn:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     color: #ffffff;
 }
 
 .nav-btn.active {
     background: var(--accent);
-    color: #ffffff;
-    box-shadow: 0 2px 10px rgba(234, 88, 12, 0.35);
+    color: #2f483f;
+    box-shadow: 0 2px 10px rgba(232, 168, 140, 0.35);
 }
 
 /* ===== HERO SECTION ===== */
 .hero-section {
-    background: linear-gradient(135deg, rgba(6, 78, 59, 0.86) 0%, rgba(4, 120, 87, 0.72) 100%),
+    background: linear-gradient(135deg, rgba(79, 119, 104, 0.80) 0%, rgba(115, 154, 139, 0.68) 100%),
                 url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
     color: #ffffff;
     text-align: center;
@@ -118,9 +118,9 @@ html, body {
 
 .hero-badge {
     display: inline-block;
-    background: rgba(234, 88, 12, 0.25);
-    border: 1px solid rgba(253, 186, 116, 0.75);
-    color: #ffedd5;
+    background: rgba(243, 198, 178, 0.28);
+    border: 1px solid rgba(255, 224, 210, 0.85);
+    color: #fff4ee;
     padding: 6px 16px;
     border-radius: 999px;
     font-size: 12px;
@@ -141,7 +141,7 @@ html, body {
     margin: 0 auto 30px;
     font-size: 15.5px;
     line-height: 1.65;
-    color: #ecfdf5;
+    color: #f0f5f3;
 }
 
 .hero-actions {
@@ -153,14 +153,14 @@ html, body {
 
 .btn-hero-primary {
     background: var(--accent);
-    color: #ffffff;
+    color: #2f483f;
     border: none;
     padding: 13px 26px;
     border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(234, 88, 12, 0.4);
+    box-shadow: 0 6px 18px rgba(232, 168, 140, 0.35);
     transition: transform 0.15s ease, background 0.15s ease;
 }
 
@@ -170,9 +170,9 @@ html, body {
 }
 
 .btn-hero-secondary {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
-    border: 1.5px solid rgba(255, 255, 255, 0.6);
+    border: 1.5px solid rgba(255, 255, 255, 0.65);
     padding: 13px 26px;
     border-radius: 10px;
     font-size: 14px;
@@ -183,7 +183,7 @@ html, body {
 }
 
 .btn-hero-secondary:hover {
-    background: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.25);
 }
 
 /* ===== KARTU STATISTIK ===== */
@@ -203,7 +203,7 @@ html, body {
     border-radius: 16px;
     padding: 24px 18px;
     text-align: center;
-    box-shadow: 0 12px 28px rgba(6, 78, 59, 0.08);
+    box-shadow: 0 12px 28px rgba(79, 119, 104, 0.08);
     border-top: 4px solid var(--primary-light);
     transition: transform 0.2s ease;
 }
@@ -242,8 +242,8 @@ html, body {
     background: var(--card-bg);
     border-radius: 16px;
     padding: 26px 28px;
-    box-shadow: 0 8px 24px rgba(6, 78, 59, 0.06);
-    border: 1px solid #d1fae5;
+    box-shadow: 0 8px 24px rgba(79, 119, 104, 0.06);
+    border: 1px solid #dde9e4;
 }
 
 .info-label {
@@ -251,7 +251,7 @@ html, body {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: var(--accent);
+    color: #c87f61;
     display: block;
     margin-bottom: 6px;
 }
@@ -259,7 +259,7 @@ html, body {
 .info-card h2 {
     margin: 0 0 12px;
     font-size: 21px;
-    color: var(--primary);
+    color: var(--text-dark);
 }
 
 .info-card p {
@@ -269,6 +269,7 @@ html, body {
     color: var(--text-body);
 }
 
+/* Chip Nama Desa (Klikable) */
 .desa-chips {
     display: flex;
     flex-wrap: wrap;
@@ -277,19 +278,35 @@ html, body {
 }
 
 .desa-chip {
-    background: #ecfdf5;
-    color: var(--primary);
-    border: 1px solid #a7f3d0;
-    padding: 5px 11px;
+    background: #eff5f2;
+    color: var(--text-dark);
+    border: 1px solid #cde0d8;
+    padding: 5px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.desa-chip:hover {
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+    transform: translateY(-1px);
 }
 
 .desa-chip.highlight {
-    background: #fff7ed;
-    color: var(--accent);
-    border-color: #fdba74;
+    background: #fdf2ed;
+    color: #b46a4c;
+    border-color: #f3c6b2;
+}
+
+.desa-chip.highlight:hover {
+    background: var(--accent);
+    color: #2f483f;
+    border-color: var(--accent);
 }
 
 /* ===== SECTION PETA INTERAKTIF ===== */
@@ -310,7 +327,7 @@ html, body {
 
 .map-section-header h2 {
     font-size: 22px;
-    color: var(--primary);
+    color: var(--text-dark);
     margin: 0 0 4px;
 }
 
@@ -328,9 +345,9 @@ html, body {
     max-height: 720px;
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 14px 34px rgba(6, 78, 59, 0.14);
-    border: 2px solid #a7f3d0;
-    background: #e2e8f0;
+    box-shadow: 0 14px 34px rgba(79, 119, 104, 0.12);
+    border: 2px solid #cde0d8;
+    background: #e9f0ec;
 }
 
 #map {
@@ -358,8 +375,8 @@ html, body {
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
     border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(6, 78, 59, 0.14);
-    border: 1.5px solid #a7f3d0;
+    box-shadow: 0 4px 16px rgba(79, 119, 104, 0.12);
+    border: 1.5px solid #cde0d8;
     padding: 0 12px;
     height: 42px;
 }
@@ -379,7 +396,13 @@ html, body {
     outline: none;
 }
 
-#clearSearch { background: none; border: none; color: #94a3b8; cursor: pointer; padding: 4px; }
+#clearSearch {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    padding: 4px;
+}
 
 .custom-search-results {
     position: absolute;
@@ -388,38 +411,38 @@ html, body {
     right: 0;
     background: #ffffff;
     border-radius: 12px;
-    box-shadow: 0 10px 26px rgba(6, 78, 59, 0.18);
+    box-shadow: 0 10px 26px rgba(79, 119, 104, 0.16);
     list-style: none;
     margin: 0;
     padding: 0;
     max-height: 240px;
     overflow-y: auto;
     display: none;
-    border: 1px solid #d1fae5;
+    border: 1px solid #dde9e4;
 }
 
 .custom-search-results.active { display: block; }
 .custom-search-results li { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
-.custom-search-results li:hover { background: #ecfdf5; }
-.custom-search-results li strong { display: block; font-size: 13px; color: var(--primary); }
+.custom-search-results li:hover { background: #eff5f2; }
+.custom-search-results li strong { display: block; font-size: 13px; color: var(--text-dark); }
 .custom-search-results li small { font-size: 11px; color: var(--text-muted); }
 
 .leaflet-top.leaflet-left { top: 68px !important; left: 14px !important; }
 .leaflet-top.leaflet-right { top: 14px !important; right: 14px !important; }
 
-/* Label Besar Kecamatan Saat Zoom Out */
+/* Label Besar Kecamatan Saat Zoom Out (Anti-Offside) */
 .kecamatan-big-label {
     display: inline-block;
     width: max-content;
     background: rgba(255, 255, 255, 0.95);
     border: 2px solid var(--primary);
-    color: var(--primary);
+    color: var(--text-dark);
     padding: 6px 18px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
+    box-shadow: 0 4px 14px rgba(79, 119, 104, 0.2);
     text-align: center;
     transform: translate(-50%, -50%);
 }
@@ -429,8 +452,8 @@ html, body {
     bottom: 14px;
     left: 14px;
     z-index: 999;
-    background: rgba(6, 78, 59, 0.9);
-    color: #ecfdf5;
+    background: rgba(79, 119, 104, 0.9);
+    color: #f0f5f3;
     font-size: 11.5px;
     padding: 6px 12px;
     border-radius: 8px;
@@ -439,7 +462,7 @@ html, body {
 
 .site-footer {
     background: var(--primary);
-    color: #a7f3d0;
+    color: #dcebe5;
     text-align: center;
     padding: 20px;
     font-size: 13px;
