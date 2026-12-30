@@ -409,16 +409,19 @@ html, body {
 
 /* Label Besar Kecamatan Saat Zoom Out */
 .kecamatan-big-label {
+    display: inline-block;
+    width: max-content;
     background: rgba(255, 255, 255, 0.95);
     border: 2px solid var(--primary);
     color: var(--primary);
-    padding: 6px 14px;
+    padding: 6px 18px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
     box-shadow: 0 4px 14px rgba(6, 78, 59, 0.25);
     text-align: center;
+    transform: translate(-50%, -50%);
 }
 
 .zoom-hint-badge {
