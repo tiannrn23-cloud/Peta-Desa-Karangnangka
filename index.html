@@ -23,32 +23,80 @@
     </head>
     <body>
         <body>
-        <!-- Header Utama -->
+        <!-- Navbar Atas -->
         <header class="top-navbar">
             <div class="nav-brand">
-                <i class="fas fa-map-marked-alt"></i>
+                <div class="nav-logo-box">K</div>
                 <div class="nav-brand-text">
-                    <h1>Peta Kecamatan Kedungbanteng</h1>
-                    <span>Kabupaten Banyumas, Jawa Tengah</span>
+                    <h1>KEDUNGBANTENG</h1>
+                    <span>Portal WebGIS Kecamatan</span>
                 </div>
             </div>
             <nav class="nav-menu">
+                <a href="#beranda" class="nav-link">Beranda</a>
                 <button type="button" id="btnPetaKecamatan" class="nav-btn active">Peta Kecamatan</button>
                 <button type="button" id="btnPetaDesa" class="nav-btn">Peta Desa</button>
             </nav>
         </header>
 
-        <!-- Search Bar Melayang -->
-        <div class="custom-search-wrapper">
-            <div class="custom-search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" id="searchInput" placeholder="Cari desa, RW/RT, sekolah, klinik, jalan..." autocomplete="off">
-                <button id="clearSearch" title="Hapus" style="display:none;"><i class="fas fa-times"></i></button>
+        <!-- Hero Section -->
+        <section id="beranda" class="hero-section">
+            <span class="hero-badge">Kabupaten Banyumas &bull; Jawa Tengah</span>
+            <h2>Kecamatan Kedungbanteng</h2>
+            <p>Portal informasi kewilayahan, batas administrasi, infrastruktur, dan pemetaan digital berbasis Sistem Informasi Geografis (WebGIS) untuk wilayah Kecamatan Kedungbanteng dan Desa Karangnangka.</p>
+            <div class="hero-actions">
+                <button type="button" id="heroBtnDesa" class="btn-hero-primary">Jelajahi Peta Desa</button>
+                <button type="button" id="heroBtnKecamatan" class="btn-hero-secondary">Peta Kecamatan</button>
             </div>
-            <ul id="searchResults" class="custom-search-results"></ul>
-        </div>
-        <div id="map">
-        </div>
+        </section>
+
+        <!-- Kartu Statistik Ringkas (Silakan sesuaikan angkanya dengan data BPS terbaru) -->
+        <section class="stats-wrapper">
+            <div class="stat-card accent">
+                <h3>14</h3>
+                <p>Jumlah Desa</p>
+            </div>
+            <div class="stat-card">
+                <h3>60.214 km&sup2;</h3>
+                <p>Luas Wilayah (contoh)</p>
+            </div>
+            <div class="stat-card">
+                <h3>WebGIS</h3>
+                <p>Pemetaan Interaktif</p>
+            </div>
+        </section>
+
+        <!-- Section Peta Interaktif -->
+        <section id="peta-section" class="map-section">
+            <div class="map-section-header">
+                <div>
+                    <h2>Peta Interaktif Kecamatan Kedungbanteng</h2>
+                    <p>Gunakan fitur pencarian atau perbesar peta untuk melihat batas desa, RW/RT, jalan, dan fasilitas umum.</p>
+                </div>
+            </div>
+            <div class="map-container-frame">
+                <!-- Search Bar Melayang di Dalam Peta -->
+                <div class="custom-search-wrapper">
+                    <div class="custom-search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari desa, RW/RT, sekolah, klinik, jalan..." autocomplete="off">
+                        <button id="clearSearch" title="Hapus" style="display:none;"><i class="fas fa-times"></i></button>
+                    </div>
+                    <ul id="searchResults" class="custom-search-results"></ul>
+                </div>
+
+                <!-- Petunjuk Zoom (seperti foto kiri) -->
+                <div id="zoomHint" class="zoom-hint-badge">Tampilan Kecamatan &bull; Perbesar untuk melihat detail desa</div>
+
+                <!-- Kanvas Peta QGIS Bawaan -->
+                <div id="map"></div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            &copy; 2026 Portal WebGIS Kecamatan Kedungbanteng, Kabupaten Banyumas.
+        </footer>
+			
         <script src="js/qgis2web_expressions.js"></script>
         <script src="js/leaflet.js"></script>
         <script src="js/L.Control.Layers.Tree.min.js"></script>
