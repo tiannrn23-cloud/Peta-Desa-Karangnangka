@@ -1,17 +1,15 @@
-/* ===== TEMA WARNA: PASTEL LAVENDER, SOFT PINK & BUTTER YELLOW ===== */
+/* ===== TEMA WARNA: CLEAN MONOCHROME & ROYAL BLUE ===== */
 :root {
-    --primary: #7c6bb0;       /* Pastel Lavender elegan */
-    --primary-dark: #5e4f8c;  /* Ungu pastel lebih dalam untuk kontras teks */
-    --primary-light: #a899d6; /* Lavender muda */
-    --pink: #f4b6c2;          /* Soft Pink manis */
-    --pink-soft: #fff0f3;     /* Latar pink sangat lembut */
-    --yellow: #fde68a;        /* Butter Yellow hangat */
-    --yellow-hover: #fcd34d;
-    --bg-page: #fcfaff;       /* Putih lavender sangat bersih */
+    --primary: #1d4ed8;       /* Royal Blue kalem & tegas */
+    --primary-dark: #1e40af;  /* Biru lebih dalam untuk hover */
+    --primary-soft: #eff6ff;  /* Latar biru sangat lembut */
+    --border-soft: #dbeafe;   /* Garis tepi biru tipis */
+    --bg-page: #f8fafc;       /* Abu-abu sangat muda & bersih */
     --card-bg: #ffffff;
-    --text-dark: #3f335c;     /* Ungu gelap agar teks tajam */
-    --text-body: #475569;
-    --text-muted: #6b7280;
+    --text-dark: #0f172a;     /* Hitam slate untuk judul */
+    --text-body: #334155;     /* Abu gelap untuk isi teks */
+    --text-muted: #64748b;    /* Abu netral untuk keterangan */
+    --line: #e2e8f0;          /* Garis pemisah tipis */
 }
 
 html, body {
@@ -27,23 +25,23 @@ html, body {
     scroll-behavior: smooth;
 }
 
-/* ===== NAVBAR (Putih Bersih dengan Sentuhan Lavender) ===== */
+/* ===== NAVBAR (Putih Bersih Minimalis) ===== */
 .top-navbar {
     position: sticky;
     top: 0;
     left: 0;
     right: 0;
     height: 66px;
-    background: rgba(255, 255, 255, 0.94);
-    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.96);
+    backdrop-filter: blur(10px);
     color: var(--text-dark);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 32px;
     z-index: 1200 !important;
-    border-bottom: 1.5px solid #efe9fb;
-    box-shadow: 0 4px 20px rgba(124, 107, 176, 0.08);
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
 }
 
 .nav-brand {
@@ -55,15 +53,15 @@ html, body {
 .nav-logo-box {
     width: 38px;
     height: 38px;
-    background: linear-gradient(135deg, #c4b5fd, #f4b6c2);
-    color: #3f335c;
+    background: var(--primary);
+    color: #ffffff;
     font-weight: 800;
     font-size: 18px;
-    border-radius: 12px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 4px 12px rgba(196, 181, 253, 0.45);
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
 }
 
 .nav-brand-text h1 {
@@ -72,7 +70,7 @@ html, body {
     margin: 0;
     letter-spacing: 0.4px;
     line-height: 1.2;
-    color: var(--primary-dark);
+    color: var(--text-dark);
 }
 
 .nav-brand-text span {
@@ -89,10 +87,10 @@ html, body {
 
 .nav-link, .nav-btn {
     background: transparent;
-    color: var(--text-dark);
+    color: var(--text-body);
     border: none;
     padding: 8px 14px;
-    border-radius: 10px;
+    border-radius: 8px;
     font-size: 13.5px;
     font-weight: 600;
     cursor: pointer;
@@ -102,49 +100,47 @@ html, body {
 }
 
 .nav-link:hover, .nav-btn:hover {
-    background: #f3effc;
-    color: var(--primary-dark);
+    background: #f1f5f9;
+    color: var(--primary);
 }
 
 .nav-btn.active {
-    background: var(--yellow);
-    color: #3f335c;
-    box-shadow: 0 3px 10px rgba(253, 230, 138, 0.55);
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(29, 78, 216, 0.22);
 }
 
-/* ===== HERO SECTION (Gradasi Pastel Murni Tanpa Foto) ===== */
+/* ===== HERO SECTION (Bersih Tanpa Foto Gunung/Air) ===== */
 .hero-section {
     background:
-        radial-gradient(circle at 12% 20%, rgba(244, 182, 194, 0.55) 0%, transparent 48%),
-        radial-gradient(circle at 88% 25%, rgba(253, 230, 138, 0.58) 0%, transparent 45%),
-        radial-gradient(circle at 50% 90%, rgba(196, 181, 253, 0.55) 0%, transparent 55%),
-        linear-gradient(135deg, #f3e8ff 0%, #fce7f3 50%, #fef9c3 100%);
+        radial-gradient(circle at 15% 15%, rgba(219, 234, 254, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(226, 232, 240, 0.8) 0%, transparent 50%),
+        linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     color: var(--text-dark);
     text-align: center;
-    padding: 78px 20px 98px;
-    border-bottom: 1px solid #f0e7fa;
+    padding: 74px 20px 94px;
+    border-bottom: 1px solid var(--line);
 }
 
 .hero-badge {
     display: inline-block;
-    background: rgba(255, 255, 255, 0.85);
-    border: 1.5px solid #e9d5ff;
-    color: var(--primary-dark);
-    padding: 6px 18px;
+    background: var(--primary-soft);
+    border: 1px solid var(--border-soft);
+    color: var(--primary);
+    padding: 6px 16px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.3px;
     margin-bottom: 18px;
-    box-shadow: 0 4px 12px rgba(124, 107, 176, 0.08);
 }
 
 .hero-section h2 {
     font-size: clamp(28px, 5vw, 46px);
     font-weight: 800;
     margin: 0 0 14px;
-    letter-spacing: -0.5px;
-    color: var(--primary-dark);
+    letter-spacing: -0.6px;
+    color: var(--text-dark);
 }
 
 .hero-section p {
@@ -152,7 +148,7 @@ html, body {
     margin: 0 auto 30px;
     font-size: 15.5px;
     line-height: 1.65;
-    color: #52456e;
+    color: var(--text-muted);
 }
 
 .hero-actions {
@@ -167,11 +163,11 @@ html, body {
     color: #ffffff;
     border: none;
     padding: 13px 26px;
-    border-radius: 12px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
-    box-shadow: 0 6px 18px rgba(124, 107, 176, 0.32);
+    box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
     transition: transform 0.15s ease, background 0.15s ease;
 }
 
@@ -181,11 +177,11 @@ html, body {
 }
 
 .btn-hero-secondary {
-    background: rgba(255, 255, 255, 0.9);
-    color: var(--primary-dark);
-    border: 1.5px solid #d8b4fe;
+    background: #ffffff;
+    color: var(--text-dark);
+    border: 1px solid #cbd5e1;
     padding: 13px 26px;
-    border-radius: 12px;
+    border-radius: 10px;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -193,9 +189,9 @@ html, body {
 }
 
 .btn-hero-secondary:hover {
-    background: var(--yellow);
-    border-color: var(--yellow);
-    color: var(--text-dark);
+    background: #f1f5f9;
+    border-color: var(--primary);
+    color: var(--primary);
 }
 
 /* ===== KARTU STATISTIK ===== */
@@ -212,23 +208,23 @@ html, body {
 
 .stat-card {
     background: var(--card-bg);
-    border-radius: 18px;
+    border-radius: 14px;
     padding: 24px 18px;
     text-align: center;
-    box-shadow: 0 12px 28px rgba(124, 107, 176, 0.1);
-    border-top: 5px solid var(--primary-light);
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--primary);
     transition: transform 0.2s ease;
 }
 
 .stat-card:hover { transform: translateY(-3px); }
-.stat-card.accent { border-top-color: var(--pink); }
-.stat-card:last-child { border-top-color: var(--yellow); }
+.stat-card.accent { border-top-color: #0f172a; }
 
 .stat-card h3 {
     margin: 0 0 6px;
     font-size: 26px;
     font-weight: 800;
-    color: var(--primary-dark);
+    color: var(--text-dark);
 }
 
 .stat-card p {
@@ -253,10 +249,10 @@ html, body {
 
 .info-card {
     background: var(--card-bg);
-    border-radius: 18px;
+    border-radius: 14px;
     padding: 26px 28px;
-    box-shadow: 0 8px 24px rgba(124, 107, 176, 0.07);
-    border: 1.5px solid #f0e7fa;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    border: 1px solid var(--line);
 }
 
 .info-label {
@@ -264,7 +260,7 @@ html, body {
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #c06c84;
+    color: var(--primary);
     display: block;
     margin-bottom: 6px;
 }
@@ -291,11 +287,11 @@ html, body {
 }
 
 .desa-chip {
-    background: #f5f1fc;
-    color: var(--primary-dark);
-    border: 1px solid #e2d8f5;
+    background: #f1f5f9;
+    color: var(--text-dark);
+    border: 1px solid #cbd5e1;
     padding: 5px 12px;
-    border-radius: 999px;
+    border-radius: 8px;
     font-size: 12px;
     font-weight: 600;
     font-family: inherit;
@@ -311,15 +307,15 @@ html, body {
 }
 
 .desa-chip.highlight {
-    background: var(--pink-soft);
-    color: #a84d65;
-    border-color: #f4b6c2;
+    background: var(--primary-soft);
+    color: var(--primary-dark);
+    border-color: var(--border-soft);
 }
 
 .desa-chip.highlight:hover {
-    background: var(--pink);
-    color: #3f335c;
-    border-color: var(--pink);
+    background: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
 }
 
 /* ===== SECTION PETA INTERAKTIF ===== */
@@ -356,11 +352,11 @@ html, body {
     height: 76vh;
     min-height: 480px;
     max-height: 720px;
-    border-radius: 20px;
+    border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 14px 34px rgba(124, 107, 176, 0.14);
-    border: 2px solid #e2d8f5;
-    background: #f5f1fc;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
 }
 
 #map {
@@ -387,9 +383,9 @@ html, body {
     align-items: center;
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
-    border-radius: 12px;
-    box-shadow: 0 4px 16px rgba(124, 107, 176, 0.14);
-    border: 1.5px solid #e2d8f5;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+    border: 1px solid #cbd5e1;
     padding: 0 12px;
     height: 42px;
 }
@@ -405,7 +401,7 @@ html, body {
     border: none;
     background: transparent;
     font-size: 13px;
-    color: #1e293b;
+    color: var(--text-dark);
     outline: none;
 }
 
@@ -423,20 +419,20 @@ html, body {
     left: 0;
     right: 0;
     background: #ffffff;
-    border-radius: 12px;
-    box-shadow: 0 10px 26px rgba(124, 107, 176, 0.18);
+    border-radius: 10px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
     list-style: none;
     margin: 0;
     padding: 0;
     max-height: 240px;
     overflow-y: auto;
     display: none;
-    border: 1px solid #f0e7fa;
+    border: 1px solid var(--line);
 }
 
 .custom-search-results.active { display: block; }
-.custom-search-results li { padding: 10px 14px; border-bottom: 1px solid #f5f1fc; cursor: pointer; }
-.custom-search-results li:hover { background: #f5f1fc; }
+.custom-search-results li { padding: 10px 14px; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
+.custom-search-results li:hover { background: var(--primary-soft); }
 .custom-search-results li strong { display: block; font-size: 13px; color: var(--text-dark); }
 .custom-search-results li small { font-size: 11px; color: var(--text-muted); }
 
@@ -449,13 +445,13 @@ html, body {
     width: max-content;
     background: rgba(255, 255, 255, 0.96);
     border: 2px solid var(--primary);
-    color: var(--primary-dark);
+    color: var(--text-dark);
     padding: 6px 18px;
     border-radius: 999px;
     font-size: 14px;
     font-weight: 800;
     white-space: nowrap;
-    box-shadow: 0 4px 14px rgba(124, 107, 176, 0.22);
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.16);
     text-align: center;
     transform: translate(-50%, -50%);
 }
@@ -465,8 +461,8 @@ html, body {
     bottom: 14px;
     left: 14px;
     z-index: 999;
-    background: rgba(124, 107, 176, 0.92);
-    color: #ffffff;
+    background: rgba(15, 23, 42, 0.85);
+    color: #f8fafc;
     font-size: 11.5px;
     padding: 6px 12px;
     border-radius: 8px;
@@ -474,13 +470,13 @@ html, body {
 }
 
 .site-footer {
-    background: #f5f1fc;
-    color: var(--primary-dark);
+    background: #ffffff;
+    color: var(--text-muted);
     text-align: center;
     padding: 22px;
     font-size: 13px;
     font-weight: 500;
-    border-top: 1px solid #e2d8f5;
+    border-top: 1px solid var(--line);
 }
 
 /* Responsif Layar HP */
